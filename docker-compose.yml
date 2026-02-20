@@ -1,0 +1,47 @@
+version: '3.9'
+
+services:
+
+  # ==============================
+  # SQL Server Container
+  # ==============================
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: finflow-sql
+    environment:
+      SA_PASSWORD: "YourStrong@Passw0rd"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql_data:/var/opt/mssql
+    networks:
+      - finflow-network
+
+
+  # ==============================
+  # RabbitMQ Container
+  # ==============================
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: finflow-rabbit
+    ports:
+      - "5672:5672"     # Port for applications
+      - "15672:15672"   # Management UI
+    networks:
+      - finflow-network
+
+
+# ==============================
+# Shared Network
+# ==============================
+networks:
+  finflow-network:
+    driver: bridge
+
+
+# ==============================
+# Persistent Volumes
+# ==============================
+volumes:
+  sql_data:

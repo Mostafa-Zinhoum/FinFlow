@@ -1,0 +1,42 @@
+﻿
+using FinFlow.BuildingBlocks.Results;
+using MediatR;
+using Transactions.Application.Abstractions;
+using Transactions.Domain;
+
+namespace Transactions.Application.Commands.CompleteTransaction;
+
+public sealed class CompleteTransactionCommandHandler
+    : IRequestHandler<CompleteTransactionCommand, Result>
+{
+    private readonly ITransactionRepository _repository;
+    private readonly IUnitOfWork _unitOfWork;
+
+    public CompleteTransactionCommandHandler(
+        ITransactionRepository repository,
+        IUnitOfWork unitOfWork)
+    {
+        _repository = repository;
+        _unitOfWork = unitOfWork;
+    }
+
+    public async Task<Result> Handle(
+        CompleteTransactionCommand request,
+        CancellationToken cancellationToken)
+    {
+        var transaction = await _repository
+            .GetByIdAsync(request.TransactionId, cancellationToken);
+
+        if (transaction is null)
+            return Result.Failure(TransactionErrors.NotFound);
+
+        var result = transaction.MarkAsCompleted();
+
+        if (result.IsFailure)
+            return result;
+
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+        return Result.Success();
+    }
+}

@@ -1,0 +1,22 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="docker-compose.yml" />
+  </Folder>
+  <Folder Name="/src/" />
+  <Folder Name="/src/BuildingBlocks/">
+    <Project Path="src/BuildingBlocks/FinFlow.BuildingBlocks/FinFlow.BuildingBlocks.csproj" />
+  </Folder>
+  <Folder Name="/src/PaymentsService/">
+    <Project Path="src/PaymentsService/Payments.API/Payments.API.csproj" />
+    <Project Path="src/PaymentsService/Payments.Application/Payments.Application.csproj" />
+    <Project Path="src/PaymentsService/Payments.Domain/Payments.Domain.csproj" />
+    <Project Path="src/PaymentsService/Payments.Infrastructure/Payments.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/TransactionsService/">
+    <Project Path="src/TransactionsService/Transactions.API/Transactions.API.csproj" />
+    <Project Path="src/TransactionsService/Transactions.Application/Transactions.Application.csproj" />
+    <Project Path="src/TransactionsService/Transactions.Contracts/Transactions.Contracts.csproj" Id="3a075719-835b-4ccb-a4da-0e48f5b9be11" />
+    <Project Path="src/TransactionsService/Transactions.Domain/Transactions.Domain.csproj" />
+    <Project Path="src/TransactionsService/Transactions.Infrastructure/Transactions.Infrastructure.csproj" />
+  </Folder>
+</Solution>
